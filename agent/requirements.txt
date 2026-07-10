@@ -1,0 +1,32 @@
+# FactSet MCP Agent – Python Dependencies
+# =========================================
+# Install with: pip install -r requirements.txt
+#
+# Version pins use >= to allow patch-level updates while preventing
+# breaking major version changes. Adjust pins as your environment requires.
+
+# Google Agent Development Kit (ADK)
+# Minimum 1.29.0 required for MCPToolset Streamable HTTP support
+# and Agent Registry ApiRegistry integration.
+google-adk>=1.29.0
+
+# Google Cloud Secret Manager client library
+# Used to retrieve FactSet OAuth credentials securely at runtime.
+google-cloud-secret-manager>=2.20.0
+
+# Async HTTP client for OAuth token exchange with FactSet auth endpoint.
+# httpx is preferred over requests for async compatibility with ADK.
+httpx>=0.27.0
+
+# Google Auth library — provides Application Default Credentials (ADC)
+# for Vertex AI and other GCP service calls.
+google-auth>=2.29.0
+
+# Google Gen AI SDK (Gemini API)
+# Required by google-adk but pinned explicitly for stability.
+google-genai>=1.0.0
+
+# Vertex AI SDK with Agent Engine extras
+# Required for deploy.py — packages and deploys the agent to Agent Engine.
+# The [agent_engines] extra installs the Reasoning Engine / Agent Engine SDK.
+google-cloud-aiplatform[agent_engines]>=1.93.0

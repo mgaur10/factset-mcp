@@ -1,0 +1,283 @@
+{
+  "tools": [
+    {
+      "name": "get_equity_prices",
+      "description": "Retrieve global end-of-day equity prices for one or more securities over a date range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Security identifiers: FactSet IDs, tickers, CUSIP, SEDOL, or ISIN."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format. Defaults to 30 days ago."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format. Defaults to today."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code (e.g. 'USD', 'EUR'). Defaults to local trading currency."
+          },
+          "frequency": {
+            "type": "string",
+            "enum": ["D", "W", "M", "Q", "Y"],
+            "description": "Price frequency: D=Daily, W=Weekly, M=Monthly, Q=Quarterly, Y=Yearly."
+          }
+        },
+        "required": ["ids"]
+      }
+    },
+    {
+      "name": "get_company_fundamentals",
+      "description": "Retrieve fundamental financial data for a company (revenue, EBITDA, EPS, margins, balance sheet).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Company identifier: FactSet entity ID, ticker (e.g. 'AAPL-US'), CUSIP, or SEDOL."
+          },
+          "metrics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Metrics to retrieve, e.g. 'SALES', 'EBITDA', 'NET_INC', 'EPS_BASIC'."
+          },
+          "periodType": {
+            "type": "string",
+            "enum": ["ANNUAL", "QUARTERLY", "LTM", "NTM"],
+            "description": "Period type: LTM=Last Twelve Months, NTM=Next Twelve Months."
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "description": "Target fiscal year (e.g. 2024). Defaults to most recently completed year."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code. Defaults to the company's reporting currency."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "get_consensus_estimates",
+      "description": "Retrieve sell-side analyst consensus estimates for a company (revenue, EPS, EBITDA forecasts).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Company identifier: FactSet entity ID, ticker, CUSIP, or SEDOL."
+          },
+          "metrics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Estimate metrics, e.g. 'SALES_EST', 'EPS_EST', 'EBITDA_EST'."
+          },
+          "fiscalPeriod": {
+            "type": "string",
+            "description": "Target fiscal period, e.g. '2025' or '2025Q1'."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code."
+          },
+          "includeRevisionHistory": {
+            "type": "boolean",
+            "description": "If true, includes estimate revision history."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "search_entities",
+      "description": "Search for companies, funds, or other financial entities by name, ticker, or identifier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Company name, ticker symbol, ISIN, CUSIP, or SEDOL to search for."
+          },
+          "entityType": {
+            "type": "string",
+            "enum": ["COMPANY", "FUND", "INDEX", "PERSON", "ALL"],
+            "description": "Filter by entity type. Defaults to 'COMPANY'."
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code to filter by domicile."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results to return. Defaults to 10, max 50."
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_ownership_data",
+      "description": "Retrieve institutional and mutual fund ownership data for a security.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Security identifier: ticker, CUSIP, SEDOL, ISIN, or FactSet ID."
+          },
+          "reportDate": {
+            "type": "string",
+            "description": "Reporting date in YYYY-MM-DD format. Defaults to most recent filing."
+          },
+          "holderType": {
+            "type": "string",
+            "enum": ["ALL", "INSTITUTION", "MUTUAL_FUND", "INSIDER"],
+            "description": "Filter by holder type. Defaults to 'ALL'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of top holders to return. Defaults to 25, max 100."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "get_ma_intelligence",
+      "description": "Retrieve M&A transaction data including deal details, value, status, and advisors.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "description": "Target company identifier (FactSet entity ID or ticker)."
+          },
+          "acquirerId": {
+            "type": "string",
+            "description": "Acquirer company identifier (optional)."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Filter deals announced on or after this date (YYYY-MM-DD)."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Filter deals announced on or before this date (YYYY-MM-DD)."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ALL", "PENDING", "COMPLETED", "WITHDRAWN", "RUMOR"],
+            "description": "Transaction status filter. Defaults to 'ALL'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_people_data",
+      "description": "Retrieve executives, board members, and key personnel at a company.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entityId": {
+            "type": "string",
+            "description": "Company entity ID to list key people for."
+          },
+          "personId": {
+            "type": "string",
+            "description": "Specific FactSet person ID for individual lookup."
+          },
+          "roleFilter": {
+            "type": "string",
+            "enum": ["ALL", "EXECUTIVE", "BOARD", "ANALYST"],
+            "description": "Filter by role type. Defaults to 'ALL'."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_geographic_revenue",
+      "description": "Retrieve geographic revenue segment breakdown by region or country for a company.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Company identifier: FactSet entity ID, ticker, CUSIP, SEDOL, or ISIN."
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "description": "Target fiscal year. Defaults to most recently completed year."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "get_supply_chain",
+      "description": "Retrieve supply chain relationship data including key suppliers and customers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Company identifier: FactSet entity ID or ticker."
+          },
+          "relationshipType": {
+            "type": "string",
+            "enum": ["SUPPLIERS", "CUSTOMERS", "BOTH"],
+            "description": "Type of supply chain relationships. Defaults to 'BOTH'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of relationships to return. Defaults to 20."
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "get_events",
+      "description": "Retrieve corporate events for companies: earnings calls, dividends, splits, conferences.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of company identifiers to retrieve events for."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format. Defaults to today."
+          },
+          "endDate": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format. Defaults to 90 days from today."
+          },
+          "eventTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["EARNINGS", "DIVIDEND", "SPLIT", "CONFERENCE", "ANALYST_DAY", "GUIDANCE"]
+            },
+            "description": "Filter by event types. Defaults to all types."
+          }
+        },
+        "required": ["ids"]
+      }
+    }
+  ]
+}
